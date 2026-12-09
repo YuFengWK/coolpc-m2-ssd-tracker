@@ -1,0 +1,39 @@
+name: Daily M.2 SSD Price Tracker
+
+on:
+  schedule:
+    # 每天台灣時間 10:00 (UTC 02:00) 自動執行
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch CoolPC M.2 SSD prices
+        env:
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
+        run: python3 scripts/track_coolpc_ssd.py
+
+      - name: Commit updated price history
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/index.html README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update M.2 SSD daily prices ($(TZ=Asia/Taipei date +%Y-%m-%d))"
+            git push
+          fi

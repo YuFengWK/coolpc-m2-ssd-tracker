@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣 M.2 SSD 每日均價追蹤（原價屋）</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8;
+      --c1: #38bdf8; --c2: #a78bfa; --c3: #34d399; --c4: #fb923c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    }
+    .label { font-size: 0.85rem; color: var(--muted); }
+    .val { font-size: 1.65rem; font-weight: 700; font-variant-numeric: tabular-nums; margin: 4px 0; }
+    .meta { font-size: 0.8rem; color: var(--muted); }
+    .chart-box { position: relative; height: 320px; width: 100%; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    button, input {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 0.85rem;
+    }
+    button { cursor: pointer; }
+    button.active { background: #2563eb; border-color: #2563eb; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .tag {
+      display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 0.75rem;
+      background: #334155; color: #e2e8f0;
+    }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>台灣 M.2 NVMe SSD 每日均價追蹤</h1>
+    <div class="sub">
+      資料來源：<a href="https://www.coolpc.com.tw/m/m-list.php?G=7" target="_blank" style="color:#38bdf8;">原價屋 CoolPC</a>
+      ｜報價更新：2026年12月9日17:48｜紀錄日數：1 天
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="label">2TB M.2 Gen4 均價</div>
+        <div class="val" style="color:var(--c1)">NT$ 10,617</div>
+        <div class="meta">最低 NT$ 7,888 · 共 20 款</div>
+      </div>
+      <div class="card">
+        <div class="label">2TB M.2 Gen5 均價</div>
+        <div class="val" style="color:var(--c2)">NT$ 13,272</div>
+        <div class="meta">最低 NT$ 9,500 · 共 19 款</div>
+      </div>
+      <div class="card">
+        <div class="label">4TB M.2 Gen4 均價</div>
+        <div class="val" style="color:var(--c3)">NT$ 19,242</div>
+        <div class="meta">最低 NT$ 14,900 · 共 16 款</div>
+      </div>
+      <div class="card">
+        <div class="label">4TB M.2 Gen5 均價</div>
+        <div class="val" style="color:var(--c4)">NT$ 22,716</div>
+        <div class="meta">最低 NT$ 17,880 · 共 11 款</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px;">
+      <div style="font-weight:600;margin-bottom:10px;">每日均價走勢（NT$）</div>
+      <div class="chart-box"><canvas id="trendChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <strong style="margin-right:auto;">今日在售品項清單（不含搭機限組裝價）</strong>
+        <button class="cap-btn active" data-cap="all">全部</button>
+        <button class="cap-btn" data-cap="2">2TB</button>
+        <button class="cap-btn" data-cap="4">4TB</button>
+        <input id="search" type="search" placeholder="搜尋品牌或型號..." />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>容量</th>
+              <th>介面</th>
+              <th>型號規格</th>
+              <th class="num">價格 (NT$)</th>
+              <th class="num">每 TB 單價</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const HISTORY = [{"date": "2026-12-10", "coolpc_updated": "2026年12月9日17:48", "m2_2tb_count": "39", "m2_2tb_avg": "11910", "m2_2tb_median": "11399", "m2_2tb_min": "7888", "m2_2tb_gen4_count": "20", "m2_2tb_gen4_avg": "10617", "m2_2tb_gen4_min": "7888", "m2_2tb_gen5_count": "19", "m2_2tb_gen5_avg": "13272", "m2_2tb_gen5_min": "9500", "m2_4tb_count": "27", "m2_4tb_avg": "20657", "m2_4tb_median": "20400", "m2_4tb_min": "14900", "m2_4tb_gen4_count": "16", "m2_4tb_gen4_avg": "19242", "m2_4tb_gen4_min": "14900", "m2_4tb_gen5_count": "11", "m2_4tb_gen5_avg": "22716", "m2_4tb_gen5_min": "17880"}];
+    const ITEMS = [{"name": "｛金士頓 NV3 2TB｝/Gen4 PCIe 4.0/讀6000/寫5000【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 7888, "bundle_only": false}, {"name": "｛致態 ZhiTai Ti600 2TB｝/Gen4/PCIe 4.0/讀7000/寫6000/QLC【五年保】~送疾風暴力吹塵器~", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 7999, "bundle_only": false}, {"name": "美光 Micron｛E100 2TB｝/Gen4 PCIe 4.0/讀5000/寫4500/QLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 8190, "bundle_only": false}, {"name": "美光 Micron Crucial｛P310 2TB｝/Gen4 PCIe 4.0/讀7100/寫6000/3D QLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 8250, "bundle_only": false}, {"name": "鎧俠｛KIOXIA EXCERIA BASIC 2TB｝PCIe 4.0 讀7300/寫6800/QLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 8300, "bundle_only": false}, {"name": "｛致態 ZhiTai Ti600s 2048G｝/Gen4/PCIe 4.0/讀7400/寫6800/QLC~送疾風暴力吹塵器", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 8499, "bundle_only": false}, {"name": "美光 Micron Crucial｛P310 2TB｝含散熱片/Gen4/讀7100/寫6000/3D QLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 8550, "bundle_only": false}, {"name": "宏碁｛Acer FA200 2TB｝/Gen4 /讀7200/寫6200/QLC顆粒【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 8750, "bundle_only": false}, {"name": "威剛｛ADATA LEGEND 860 2TB｝/Gen4/讀6000/寫:5000(單面設計)【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 9299, "bundle_only": false}, {"name": "｛致態 ZhiTai TiPlus7100s 2TB｝/Gen4/PCIe 4.0/讀7400/寫6900/TLC【五年保】~送疾風暴力吹塵器~", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 9399, "bundle_only": false}, {"name": "美光 Micron Crucial｛P510 2TB｝Gen5 PCIe 5.0 讀10000/寫9500/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 9500, "bundle_only": false}, {"name": "威剛｛ADATA LEGEND 900 2TB｝/Gen4/讀7000/寫5400(單面設計)贈散熱片【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 9549, "bundle_only": false}, {"name": "｛致態 ZhiTai TiPlus 9100 2TB｝/Gen5/PCIe 5.0/讀12000/寫10700/TLC【五年保】~送飲料提袋~", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 9699, "bundle_only": false}, {"name": "｛金士頓 NV3SM 2TB｝/Cen4 PCIe 4.0/ 讀6000/寫:5000【五年保】/ M.2 2230", "category": "M.2 2230 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2230", "capacity_tb": 2, "price_twd": 9999, "bundle_only": false}, {"name": "美光 Micron Crucial｛P510 2TB｝含散熱片 Gen5 PCIe 5.0 讀11000/寫9500/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 10369, "bundle_only": false}, {"name": "｛Biwin 佰維 NV7400 2TB｝/Gen4/讀7450/寫6500/TLC 單面設計 【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 10899, "bundle_only": false}, {"name": "鎧俠｛KIOXIA EXCERIA G3 2TB｝PCIe 5.0 讀10000/寫9600/QLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11000, "bundle_only": false}, {"name": "｛KLEVV CRAS C930 2TB｝/Gen4 PCIe 4.0/讀7400/寫6800 DRAM快取鰭狀鋁散熱片【五年】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11088, "bundle_only": false}, {"name": "宏碁｛Acer Predator GM7 2TB｝/Gen4/讀7200/寫6300/TLC/(單面設計)【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11099, "bundle_only": false}, {"name": "威剛｛XPG S70 BLADE 2T｝/Gen4/讀7400/寫6400/ DRAM快取/贈散熱片【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11199, "bundle_only": false}, {"name": "｛Biwin 佰維 X570 2TB｝/Gen5/讀14500M/寫10000M/TLC 單面設計 【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11399, "bundle_only": false}, {"name": "MSI 微星｛M470PRO 2TB｝/Gen4/讀6000/寫5000/QLC顆粒", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11690, "bundle_only": false}, {"name": "宏碁｛Acer Predator GM9 2TB｝/Gen5/讀14500M/寫10000/TLC 單面設計 【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11699, "bundle_only": false}, {"name": "美光 Micron Crucial｛T705 2TB｝Gen5 PCIe 5.0 讀14500/寫12700/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11700, "bundle_only": false}, {"name": "美光 Micron Crucial｛T705 2TB｝含散熱片 Gen5 PCIe 5.0 讀14500/寫12700/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11700, "bundle_only": false}, {"name": "三星 Samsung｛990 EVO Plus 2TB｝/PCIe 4.0 x4/讀7250/寫6300/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 11999, "bundle_only": false}, {"name": "｛Biwin 佰維X570 PRO 2TB｝/Gen5/讀14000M/寫13000M/TLC/SMI/TSMC 6nm/DRAM-五年", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 12599, "bundle_only": false}, {"name": "｛致態ZhiTai TiPro9000 2TB｝/Gen5/讀14000/寫12500/DRAM/TLC/可拆式散熱片~送飲料提袋~", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 12599, "bundle_only": false}, {"name": "美光 Micron Crucial｛T710 2TB｝含散熱片 Gen5 PCIe 5.0 讀14500/寫13800/TLC【五年】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 12700, "bundle_only": false}, {"name": "微星｛SPATIUM M560 2TB｝/Gen5/讀10300/寫8700/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 12800, "bundle_only": false}, {"name": "威剛｛XPG MARS 980Blade 2TB｝/Gen5/讀14000/寫13000/SM2508台積電6nm製程-五年", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 12999, "bundle_only": false}, {"name": "｛致態ZhiTai TiPro9000吹雪版 2TB｝/Gen5/讀14900/寫13800/DRAM/TLC/可拆式散熱片~送防盜護照包~", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 13199, "bundle_only": false}, {"name": "｛金士頓 FURY Renegade G5 2TB｝/讀14700/寫14000/TLC/DRAM快取【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 13900, "bundle_only": false}, {"name": "｛海盜船 Corsair MP600 MINI 2TB｝Gen4/讀7000/寫6200【五年保】/ M.2 2230", "category": "M.2 2230 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2230", "capacity_tb": 2, "price_twd": 13990, "bundle_only": false}, {"name": "WD 黑標｛SN850X 2TB｝/含散熱片/Gen4 PCIe 4.0/讀7300/寫6600/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 15000, "bundle_only": false}, {"name": "｛WD 黑標 SN8100 2TB/Gen5 PCIe 5.0/讀14900/寫14000/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 16500, "bundle_only": false}, {"name": "三星 Samsung｛990 PRO 2TB｝/Gen4 PCIe 4.0/讀7450/寫6900/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 16999, "bundle_only": false}, {"name": "三星 Samsung｛990 PRO 2TB｝含散熱片/Gen4/讀7450/寫6900/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 2, "price_twd": 17699, "bundle_only": false}, {"name": "鎧俠｛KIOXIA EXCERIA PRO G2 2TB｝GEN5 PCIe 5.0 讀14900/寫13400/QLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 17800, "bundle_only": false}, {"name": "三星 Samsung｛9100 PRO 2TB｝/PCIe 5.0 x4/讀14700/寫13400/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 19999, "bundle_only": false}, {"name": "三星 Samsung｛9100 PRO 2TB｝含散熱片/PCIe 5.0 x4/讀14700/寫13400/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 2, "price_twd": 19999, "bundle_only": false}, {"name": "美光 Micron Crucial｛P310 4TB｝/Gen4 PCIe 4.0/讀7100/寫6000/3D QLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 14900, "bundle_only": false}, {"name": "｛Biwin 佰維 M350 4TB｝/Gen4/讀6000/寫5000/石墨烯散熱片 【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 14990, "bundle_only": false}, {"name": "｛致態 ZhiTai Ti600 4TB｝/Gen4/PCIe 4.0/讀7000/寫6000/QLC【五年保】~送疾風暴力吹塵器~", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 14999, "bundle_only": false}, {"name": "美光 Micron Crucial｛P310 4TB｝含散熱片/Gen4/讀7100/寫6000/3D QLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 15800, "bundle_only": false}, {"name": "｛致態 ZhiTai Ti600s 4096G｝/Gen4/PCIe 4.0/讀7400/寫6900/QLC~送疾風暴力吹塵器", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 15999, "bundle_only": false}, {"name": "宏碁｛Acer FA200 4TB｝/Gen4 /讀7100/6100/QLC顆粒【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 16500, "bundle_only": false}, {"name": "｛金士頓 NV3 4TB｝/Gen4 PCIe 4.0/讀6000/寫5000【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 16500, "bundle_only": false}, {"name": "｛Biwin 佰維 NV7400 4TB｝/Gen4/讀7400/寫6500MTLC 單面設計 【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 17800, "bundle_only": false}, {"name": "十銓 T-Force GC PRO(石墨烯)4TB/Gen5 讀12500M/寫11000/DRAM快取【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 17880, "bundle_only": false}, {"name": "｛致態 ZhiTai TiPlus7100s 4TB｝/Gen4/PCIe 4.0/讀7400/寫6900/TLC【五年保】~送疾風暴力吹塵器~", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 17999, "bundle_only": false}, {"name": "｛致態 ZhiTai TiPlus 9100 4TB｝/Gen5/PCIe 5.0/讀12000/寫10700/TLC【五年保】~送飲料提袋~", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 18599, "bundle_only": false}, {"name": "宏碁｛Acer Predator GM7 4TB｝/Gen4/讀7400/寫6500/TLC/(單面設計)【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 18799, "bundle_only": false}, {"name": "｛Biwin 佰維 X570 4TB｝/Gen5/讀14500M/寫11000M/TLC 單面設計 【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 19999, "bundle_only": false}, {"name": "美光 Micron Crucial｛T500 4TB｝含散熱片/Gen4/讀7000/寫6900/3D TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 20400, "bundle_only": false}, {"name": "｛致態ZhiTai TiPro9000 4TB｝/Gen5/讀14000/寫12500/DRAM/TLC/可拆式散熱片~送飲料提袋~", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 20999, "bundle_only": false}, {"name": "｛金士頓 KC3000 4TB｝/Gen4 PCIe 4.0/讀7000/寫7000/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 21000, "bundle_only": false}, {"name": "美光 Micron Crucial｛T705 4TB｝Gen5 PCIe 5.0 讀14100/寫12600/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 21300, "bundle_only": false}, {"name": "美光 Micron Crucial｛T705 4TB｝含散熱片 Gen5 PCIe 5.0 讀14100/寫12600/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 21300, "bundle_only": false}, {"name": "美光 Micron Crucial｛T710 4TB｝Gen5 PCIe 5.0 讀14500/寫13800/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 22200, "bundle_only": false}, {"name": "美光 Micron Crucial｛T710 4TB｝含散熱片 Gen5 PCIe 5.0 讀14500/寫13800/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 22200, "bundle_only": false}, {"name": "MSI 微星｛M480PRO 4TB｝/Gen4/讀7400/寫7000/3D TLC顆粒/DRAM快取【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 23690, "bundle_only": false}, {"name": "威剛｛XPG MARS 980Blade 4TB｝/Gen5/讀14000/寫13000/SM2508台積電6nm製程-五年", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 23999, "bundle_only": false}, {"name": "三星 Samsung｛990 EVO Plus 4TB｝/PCIe 4.0 x4/讀7250/寫6300/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 23999, "bundle_only": false}, {"name": "三星 Samsung｛990 PRO 4TB｝含散熱片/Gen4/讀7450/寫6900/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 23999, "bundle_only": false}, {"name": "｛金士頓 FURY Renegade G5 4TB｝/讀14800/寫14000/TLC/DRAM快取【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 26500, "bundle_only": false}, {"name": "三星 Samsung｛990 PRO 4TB｝/Gen4 PCIe 4.0/讀7450/寫6900/TLC【五年保】", "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟", "interface": "Gen4", "form_factor": "2280", "capacity_tb": 4, "price_twd": 30499, "bundle_only": false}, {"name": "三星 Samsung｛9100 PRO 4TB｝/PCIe 5.0 x4/讀14800/寫13400/TLC【五年保】", "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟", "interface": "Gen5", "form_factor": "2280", "capacity_tb": 4, "price_twd": 34900, "bundle_only": false}];
+
+    const labels = HISTORY.map(r => r.date);
+    new Chart(document.getElementById('trendChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          { label: '2TB Gen4 均價', data: HISTORY.map(r => Number(r.m2_2tb_gen4_avg) || null), borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: 0.2 },
+          { label: '2TB Gen5 均價', data: HISTORY.map(r => Number(r.m2_2tb_gen5_avg) || null), borderColor: '#a78bfa', backgroundColor: '#a78bfa', tension: 0.2 },
+          { label: '4TB Gen4 均價', data: HISTORY.map(r => Number(r.m2_4tb_gen4_avg) || null), borderColor: '#34d399', backgroundColor: '#34d399', tension: 0.2 },
+          { label: '4TB Gen5 均價', data: HISTORY.map(r => Number(r.m2_4tb_gen5_avg) || null), borderColor: '#fb923c', backgroundColor: '#fb923c', tension: 0.2 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: '#cbd5e1' } } },
+        scales: {
+          x: { ticks: { color: '#94a3b8' }, grid: { color: '#1e293b' } },
+          y: { ticks: { color: '#94a3b8', callback: v => 'NT$' + v.toLocaleString() }, grid: { color: '#334155' } }
+        }
+      }
+    });
+
+    let capFilter = 'all';
+    const tbody = document.getElementById('tbody');
+    const searchEl = document.getElementById('search');
+
+    function renderTable() {
+      const q = searchEl.value.trim().toLowerCase();
+      const rows = ITEMS.filter(it => !it.bundle_only && it.form_factor === '2280')
+        .filter(it => capFilter === 'all' || String(it.capacity_tb) === capFilter)
+        .filter(it => !q || it.name.toLowerCase().includes(q));
+      tbody.innerHTML = rows.map(it => `
+        <tr>
+          <td><span class="tag">${it.capacity_tb}TB</span></td>
+          <td><span class="tag">${it.interface}</span></td>
+          <td>${it.name}</td>
+          <td class="num"><strong>NT$ ${it.price_twd.toLocaleString()}</strong></td>
+          <td class="num">NT$ ${Math.round(it.price_twd / it.capacity_tb).toLocaleString()}/TB</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.cap-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cap-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        capFilter = btn.dataset.cap;
+        renderTable();
+      });
+    });
+    searchEl.addEventListener('input', renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
