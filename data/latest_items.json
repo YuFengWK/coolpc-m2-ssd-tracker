@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-10",
-  "coolpc_updated": "2026年12月9日17:48",
+  "date": "2026-12-11",
+  "coolpc_updated": "2026年12月10日18:34",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-10",
-    "coolpc_updated": "2026年12月9日17:48",
+    "date": "2026-12-11",
+    "coolpc_updated": "2026年12月10日18:34",
     "m2_2tb_count": 39,
-    "m2_2tb_avg": 11910,
+    "m2_2tb_avg": 11905,
     "m2_2tb_median": 11399,
     "m2_2tb_min": 7888,
     "m2_2tb_gen4_count": 20,
-    "m2_2tb_gen4_avg": 10617,
+    "m2_2tb_gen4_avg": 10607,
     "m2_2tb_gen4_min": 7888,
     "m2_2tb_gen5_count": 19,
     "m2_2tb_gen5_avg": 13272,
@@ -46,6 +46,15 @@
       "bundle_only": false
     },
     {
+      "name": "鎧俠｛KIOXIA EXCERIA BASIC 2TB｝PCIe 4.0 讀7300/寫6800/QLC【五年保】",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 8100,
+      "bundle_only": false
+    },
+    {
       "name": "美光 Micron｛E100 2TB｝/Gen4 PCIe 4.0/讀5000/寫4500/QLC【五年保】",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
@@ -61,15 +70,6 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 8250,
-      "bundle_only": false
-    },
-    {
-      "name": "鎧俠｛KIOXIA EXCERIA BASIC 2TB｝PCIe 4.0 讀7300/寫6800/QLC【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 8300,
       "bundle_only": false
     },
     {
