@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-11",
-  "coolpc_updated": "2026年12月10日18:34",
+  "date": "2026-12-12",
+  "coolpc_updated": "2026年12月11日15:55",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-11",
-    "coolpc_updated": "2026年12月10日18:34",
+    "date": "2026-12-12",
+    "coolpc_updated": "2026年12月11日15:55",
     "m2_2tb_count": 39,
     "m2_2tb_avg": 11905,
     "m2_2tb_median": 11399,
@@ -16,14 +16,14 @@
     "m2_2tb_gen5_avg": 13272,
     "m2_2tb_gen5_min": 9500,
     "m2_4tb_count": 27,
-    "m2_4tb_avg": 20657,
+    "m2_4tb_avg": 20436,
     "m2_4tb_median": 20400,
-    "m2_4tb_min": 14900,
+    "m2_4tb_min": 13500,
     "m2_4tb_gen4_count": 16,
-    "m2_4tb_gen4_avg": 19242,
-    "m2_4tb_gen4_min": 14900,
+    "m2_4tb_gen4_avg": 18961,
+    "m2_4tb_gen4_min": 13500,
     "m2_4tb_gen5_count": 11,
-    "m2_4tb_gen5_avg": 22716,
+    "m2_4tb_gen5_avg": 22580,
     "m2_4tb_gen5_min": 17880
   },
   "items": [
@@ -397,12 +397,12 @@
       "bundle_only": false
     },
     {
-      "name": "美光 Micron Crucial｛P310 4TB｝/Gen4 PCIe 4.0/讀7100/寫6000/3D QLC【五年保】",
+      "name": "宏碁｛Acer FA200 4TB｝/Gen4 /讀7100/6100/QLC顆粒【五年保】",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
       "form_factor": "2280",
       "capacity_tb": 4,
-      "price_twd": 14900,
+      "price_twd": 13500,
       "bundle_only": false
     },
     {
@@ -411,7 +411,16 @@
       "interface": "Gen4",
       "form_factor": "2280",
       "capacity_tb": 4,
-      "price_twd": 14990,
+      "price_twd": 13500,
+      "bundle_only": false
+    },
+    {
+      "name": "美光 Micron Crucial｛P310 4TB｝/Gen4 PCIe 4.0/讀7100/寫6000/3D QLC【五年保】",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 4,
+      "price_twd": 14900,
       "bundle_only": false
     },
     {
@@ -439,15 +448,6 @@
       "form_factor": "2280",
       "capacity_tb": 4,
       "price_twd": 15999,
-      "bundle_only": false
-    },
-    {
-      "name": "宏碁｛Acer FA200 4TB｝/Gen4 /讀7100/6100/QLC顆粒【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 4,
-      "price_twd": 16500,
       "bundle_only": false
     },
     {
@@ -627,7 +627,7 @@
       "interface": "Gen5",
       "form_factor": "2280",
       "capacity_tb": 4,
-      "price_twd": 26500,
+      "price_twd": 25000,
       "bundle_only": false
     },
     {
