@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-13",
-  "coolpc_updated": "2026年12月13日17:28",
+  "date": "2026-12-15",
+  "coolpc_updated": "2026年12月14日22:41",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-13",
-    "coolpc_updated": "2026年12月13日17:28",
-    "m2_2tb_count": 39,
-    "m2_2tb_avg": 11859,
-    "m2_2tb_median": 11200,
+    "date": "2026-12-15",
+    "coolpc_updated": "2026年12月14日22:41",
+    "m2_2tb_count": 38,
+    "m2_2tb_avg": 11787,
+    "m2_2tb_median": 11300,
     "m2_2tb_min": 7888,
-    "m2_2tb_gen4_count": 20,
-    "m2_2tb_gen4_avg": 10517,
+    "m2_2tb_gen4_count": 19,
+    "m2_2tb_gen4_avg": 10487,
     "m2_2tb_gen4_min": 7888,
     "m2_2tb_gen5_count": 19,
-    "m2_2tb_gen5_avg": 13272,
+    "m2_2tb_gen5_avg": 13087,
     "m2_2tb_gen5_min": 9500,
     "m2_4tb_count": 27,
     "m2_4tb_avg": 20254,
@@ -151,15 +151,6 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 11088,
-      "bundle_only": false
-    },
-    {
-      "name": "宏碁｛Acer Predator GM7 2TB｝/Gen4/讀7200/寫6300/TLC/(單面設計)【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 11099,
       "bundle_only": false
     },
     {
@@ -343,6 +334,15 @@
       "bundle_only": false
     },
     {
+      "name": "｛WD 黑標 SN8100 2TB/Gen5 PCIe 5.0/讀14900/寫14000/TLC【五年保】",
+      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
+      "interface": "Gen5",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 13000,
+      "bundle_only": false
+    },
+    {
       "name": "｛致態ZhiTai TiPro9000吹雪版 2TB｝/Gen5/讀14900/寫13800/DRAM/TLC/可拆式散熱片~送防盜護照包~",
       "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
       "interface": "Gen5",
@@ -358,15 +358,6 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 13900,
-      "bundle_only": false
-    },
-    {
-      "name": "｛WD 黑標 SN8100 2TB/Gen5 PCIe 5.0/讀14900/寫14000/TLC【五年保】",
-      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
-      "interface": "Gen5",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 16500,
       "bundle_only": false
     },
     {
