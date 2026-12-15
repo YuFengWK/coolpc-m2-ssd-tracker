@@ -1,26 +1,26 @@
 {
   "date": "2026-12-15",
-  "coolpc_updated": "2026年12月14日22:41",
+  "coolpc_updated": "2026年12月15日17:38",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
     "date": "2026-12-15",
-    "coolpc_updated": "2026年12月14日22:41",
+    "coolpc_updated": "2026年12月15日17:38",
     "m2_2tb_count": 38,
-    "m2_2tb_avg": 11787,
-    "m2_2tb_median": 11300,
+    "m2_2tb_avg": 11660,
+    "m2_2tb_median": 11200,
     "m2_2tb_min": 7888,
     "m2_2tb_gen4_count": 19,
     "m2_2tb_gen4_avg": 10487,
     "m2_2tb_gen4_min": 7888,
     "m2_2tb_gen5_count": 19,
-    "m2_2tb_gen5_avg": 13087,
-    "m2_2tb_gen5_min": 9500,
+    "m2_2tb_gen5_avg": 12834,
+    "m2_2tb_gen5_min": 7990,
     "m2_4tb_count": 27,
-    "m2_4tb_avg": 20254,
+    "m2_4tb_avg": 20302,
     "m2_4tb_median": 20400,
     "m2_4tb_min": 13500,
     "m2_4tb_gen4_count": 16,
-    "m2_4tb_gen4_avg": 18774,
+    "m2_4tb_gen4_avg": 18855,
     "m2_4tb_gen4_min": 13500,
     "m2_4tb_gen5_count": 11,
     "m2_4tb_gen5_avg": 22407,
@@ -217,6 +217,15 @@
       "bundle_only": false
     },
     {
+      "name": "微星｛SPATIUM M560 2TB｝/Gen5/讀10300/寫8700/TLC【五年保】",
+      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
+      "interface": "Gen5",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 7990,
+      "bundle_only": false
+    },
+    {
       "name": "美光 Micron Crucial｛P510 2TB｝Gen5 PCIe 5.0 讀10000/寫9500/TLC【五年保】",
       "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
       "interface": "Gen5",
@@ -313,15 +322,6 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 12700,
-      "bundle_only": false
-    },
-    {
-      "name": "微星｛SPATIUM M560 2TB｝/Gen5/讀10300/寫8700/TLC【五年保】",
-      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
-      "interface": "Gen5",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 12800,
       "bundle_only": false
     },
     {
@@ -442,16 +442,16 @@
       "bundle_only": false
     },
     {
-      "name": "｛金士頓 NV3 4TB｝/Gen4 PCIe 4.0/讀6000/寫5000【五年保】",
+      "name": "｛Biwin 佰維 NV7400 4TB｝/Gen4/讀7400/寫6500MTLC 單面設計 【五年保】",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
       "form_factor": "2280",
       "capacity_tb": 4,
-      "price_twd": 16500,
+      "price_twd": 17800,
       "bundle_only": false
     },
     {
-      "name": "｛Biwin 佰維 NV7400 4TB｝/Gen4/讀7400/寫6500MTLC 單面設計 【五年保】",
+      "name": "｛金士頓 NV3 4TB｝/Gen4 PCIe 4.0/讀6000/寫5000【五年保】",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
       "form_factor": "2280",

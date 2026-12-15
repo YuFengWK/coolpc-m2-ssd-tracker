@@ -341,7 +341,11 @@ def generate_dashboard(history: list[dict[str, str]], latest_items: list[SSDItem
     </div>
 
     <div class="card" style="margin-bottom:20px;">
-      <div style="font-weight:600;margin-bottom:10px;">每日均價走勢（NT$）</div>
+      <div class="controls">
+        <strong id="chartTitle" style="margin-right:auto;">均價走勢（NT$）－ 所有（每日）</strong>
+        <button class="mode-btn active" data-mode="all">所有（每日）</button>
+        <button class="mode-btn" data-mode="monthly">以月為單位</button>
+      </div>
       <div class="chart-box"><canvas id="trendChart"></canvas></div>
     </div>
 
@@ -374,27 +378,106 @@ def generate_dashboard(history: list[dict[str, str]], latest_items: list[SSDItem
     const HISTORY = {history_json};
     const ITEMS = {items_json};
 
-    const labels = HISTORY.map(r => r.date);
-    new Chart(document.getElementById('trendChart'), {{
+    const SERIES = [
+      {{ key: 'm2_2tb_gen4_avg', label: '2TB Gen4 均價', color: '#38bdf8' }},
+      {{ key: 'm2_2tb_gen5_avg', label: '2TB Gen5 均價', color: '#a78bfa' }},
+      {{ key: 'm2_4tb_gen4_avg', label: '4TB Gen4 均價', color: '#34d399' }},
+      {{ key: 'm2_4tb_gen5_avg', label: '4TB Gen5 均價', color: '#fb923c' }}
+    ];
+
+    function buildMonthlyData(history) {{
+      const groups = new Map();
+      for (const row of history) {{
+        const month = (row.date || '').slice(0, 7);
+        if (!month) continue;
+        if (!groups.has(month)) {{
+          groups.set(month, {{ days: 0, sums: {{}}, counts: {{}} }});
+        }}
+        const g = groups.get(month);
+        g.days += 1;
+        for (const s of SERIES) {{
+          const v = Number(row[s.key]);
+          if (v > 0) {{
+            g.sums[s.key] = (g.sums[s.key] || 0) + v;
+            g.counts[s.key] = (g.counts[s.key] || 0) + 1;
+          }}
+        }}
+      }}
+      const months = Array.from(groups.keys()).sort();
+      return months.map(m => {{
+        const g = groups.get(m);
+        const out = {{ date: m, _days: g.days }};
+        for (const s of SERIES) {{
+          out[s.key] = g.counts[s.key] ? Math.round(g.sums[s.key] / g.counts[s.key]) : null;
+        }}
+        return out;
+      }});
+    }}
+
+    const MONTHLY_HISTORY = buildMonthlyData(HISTORY);
+    let chartMode = 'all';
+    const chartTitleEl = document.getElementById('chartTitle');
+
+    const trendChart = new Chart(document.getElementById('trendChart'), {{
       type: 'line',
-      data: {{
-        labels,
-        datasets: [
-          {{ label: '2TB Gen4 均價', data: HISTORY.map(r => Number(r.m2_2tb_gen4_avg) || null), borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: 0.2 }},
-          {{ label: '2TB Gen5 均價', data: HISTORY.map(r => Number(r.m2_2tb_gen5_avg) || null), borderColor: '#a78bfa', backgroundColor: '#a78bfa', tension: 0.2 }},
-          {{ label: '4TB Gen4 均價', data: HISTORY.map(r => Number(r.m2_4tb_gen4_avg) || null), borderColor: '#34d399', backgroundColor: '#34d399', tension: 0.2 }},
-          {{ label: '4TB Gen5 均價', data: HISTORY.map(r => Number(r.m2_4tb_gen5_avg) || null), borderColor: '#fb923c', backgroundColor: '#fb923c', tension: 0.2 }}
-        ]
-      }},
+      data: {{ labels: [], datasets: [] }},
       options: {{
         responsive: true, maintainAspectRatio: false,
-        plugins: {{ legend: {{ labels: {{ color: '#cbd5e1' }} }} }},
+        interaction: {{ mode: 'index', intersect: false }},
+        plugins: {{
+          legend: {{ labels: {{ color: '#cbd5e1' }} }},
+          tooltip: {{
+            callbacks: {{
+              title: items => {{
+                if (!items.length) return '';
+                const idx = items[0].dataIndex;
+                if (chartMode === 'monthly') {{
+                  const d = MONTHLY_HISTORY[idx];
+                  return `${{d.date}}（月均價，共 ${{d._days}} 天紀錄）`;
+                }}
+                return items[0].label;
+              }},
+              label: ctx => ctx.parsed.y != null
+                ? `${{ctx.dataset.label}}: NT$ ${{ctx.parsed.y.toLocaleString()}}`
+                : `${{ctx.dataset.label}}: 無資料`
+            }}
+          }}
+        }},
         scales: {{
           x: {{ ticks: {{ color: '#94a3b8' }}, grid: {{ color: '#1e293b' }} }},
           y: {{ ticks: {{ color: '#94a3b8', callback: v => 'NT$' + v.toLocaleString() }}, grid: {{ color: '#334155' }} }}
         }}
       }}
     }});
+
+    function renderChart() {{
+      const source = chartMode === 'monthly' ? MONTHLY_HISTORY : HISTORY;
+      chartTitleEl.textContent = chartMode === 'monthly'
+        ? '均價走勢（NT$）－ 以月為單位（月均價）'
+        : '均價走勢（NT$）－ 所有（每日）';
+      const pointRadius = source.length <= 3 ? 5 : 3;
+      trendChart.data.labels = source.map(r => r.date);
+      trendChart.data.datasets = SERIES.map(s => ({{
+        label: s.label,
+        data: source.map(r => Number(r[s.key]) || null),
+        borderColor: s.color,
+        backgroundColor: s.color,
+        tension: 0.2,
+        pointRadius,
+        pointHoverRadius: 6
+      }}));
+      trendChart.update();
+    }}
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        chartMode = btn.dataset.mode;
+        renderChart();
+      }});
+    }});
+    renderChart();
 
     let capFilter = 'all';
     const tbody = document.getElementById('tbody');
