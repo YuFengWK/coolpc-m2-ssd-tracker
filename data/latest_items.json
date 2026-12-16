@@ -1,19 +1,19 @@
 {
   "date": "2026-12-16",
-  "coolpc_updated": "2026年12月15日17:38",
+  "coolpc_updated": "2026年12月16日19:42",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
     "date": "2026-12-16",
-    "coolpc_updated": "2026年12月15日17:38",
-    "m2_2tb_count": 38,
-    "m2_2tb_avg": 11660,
-    "m2_2tb_median": 11200,
+    "coolpc_updated": "2026年12月16日19:42",
+    "m2_2tb_count": 36,
+    "m2_2tb_avg": 11611,
+    "m2_2tb_median": 11144,
     "m2_2tb_min": 7888,
-    "m2_2tb_gen4_count": 19,
-    "m2_2tb_gen4_avg": 10487,
+    "m2_2tb_gen4_count": 18,
+    "m2_2tb_gen4_avg": 10447,
     "m2_2tb_gen4_min": 7888,
-    "m2_2tb_gen5_count": 19,
-    "m2_2tb_gen5_avg": 12834,
+    "m2_2tb_gen5_count": 18,
+    "m2_2tb_gen5_avg": 12775,
     "m2_2tb_gen5_min": 7990,
     "m2_4tb_count": 27,
     "m2_4tb_avg": 20302,
@@ -163,15 +163,6 @@
       "bundle_only": false
     },
     {
-      "name": "三星 Samsung｛990 EVO Plus 2TB｝/PCIe 4.0 x4/讀7250/寫6300/TLC【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 11200,
-      "bundle_only": false
-    },
-    {
       "name": "MSI 微星｛M470PRO 2TB｝/Gen4/讀6000/寫5000/QLC顆粒",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
@@ -190,7 +181,7 @@
       "bundle_only": false
     },
     {
-      "name": "WD 黑標｛SN850X 2TB｝/含散熱片/Gen4 PCIe 4.0/讀7300/寫6600/TLC【五年保】",
+      "name": "WD 黑標｛SN850X 2TB｝/含散熱片/Gen4 PCIe 4.0/讀7300/寫6600/TLC~加送極薄快充磁吸行動電源~",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
       "form_factor": "2280",
@@ -334,7 +325,7 @@
       "bundle_only": false
     },
     {
-      "name": "｛WD 黑標 SN8100 2TB/Gen5 PCIe 5.0/讀14900/寫14000/TLC【五年保】",
+      "name": "｛WD 黑標 SN8100 2TB/Gen5 PCIe 5.0/讀14900/寫14000/TLC~加送極薄快充磁吸行動電源~",
       "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
       "interface": "Gen5",
       "form_factor": "2280",
@@ -349,15 +340,6 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 13199,
-      "bundle_only": false
-    },
-    {
-      "name": "｛金士頓 FURY Renegade G5 2TB｝/讀14700/寫14000/TLC/DRAM快取【五年保】",
-      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
-      "interface": "Gen5",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 13900,
       "bundle_only": false
     },
     {
