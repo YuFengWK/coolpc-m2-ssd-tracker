@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-17",
-  "coolpc_updated": "2026年12月17日11:59",
+  "date": "2026-12-18",
+  "coolpc_updated": "2026年12月18日14:51",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-17",
-    "coolpc_updated": "2026年12月17日11:59",
+    "date": "2026-12-18",
+    "coolpc_updated": "2026年12月18日14:51",
     "m2_2tb_count": 36,
-    "m2_2tb_avg": 11611,
+    "m2_2tb_avg": 11600,
     "m2_2tb_median": 11144,
-    "m2_2tb_min": 7888,
+    "m2_2tb_min": 7799,
     "m2_2tb_gen4_count": 18,
-    "m2_2tb_gen4_avg": 10447,
-    "m2_2tb_gen4_min": 7888,
+    "m2_2tb_gen4_avg": 10425,
+    "m2_2tb_gen4_min": 7799,
     "m2_2tb_gen5_count": 18,
     "m2_2tb_gen5_avg": 12775,
     "m2_2tb_gen5_min": 7990,
     "m2_4tb_count": 27,
-    "m2_4tb_avg": 20302,
+    "m2_4tb_avg": 20228,
     "m2_4tb_median": 20400,
     "m2_4tb_min": 13500,
     "m2_4tb_gen4_count": 16,
-    "m2_4tb_gen4_avg": 18855,
+    "m2_4tb_gen4_avg": 18730,
     "m2_4tb_gen4_min": 13500,
     "m2_4tb_gen5_count": 11,
     "m2_4tb_gen5_avg": 22407,
@@ -28,21 +28,21 @@
   },
   "items": [
     {
+      "name": "｛致態 ZhiTai Ti600 2TB｝/Gen4/PCIe 4.0/讀7000/寫6000/QLC【五年保】~送疾風暴力吹塵器~",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 7799,
+      "bundle_only": false
+    },
+    {
       "name": "｛金士頓 NV3 2TB｝/Gen4 PCIe 4.0/讀6000/寫5000【五年保】",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 7888,
-      "bundle_only": false
-    },
-    {
-      "name": "｛致態 ZhiTai Ti600 2TB｝/Gen4/PCIe 4.0/讀7000/寫6000/QLC【五年保】~送疾風暴力吹塵器~",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 7999,
       "bundle_only": false
     },
     {
@@ -78,7 +78,7 @@
       "interface": "Gen4",
       "form_factor": "2280",
       "capacity_tb": 2,
-      "price_twd": 8499,
+      "price_twd": 8299,
       "bundle_only": false
     },
     {
@@ -388,6 +388,15 @@
       "bundle_only": false
     },
     {
+      "name": "｛致態 ZhiTai Ti600 4TB｝/Gen4/PCIe 4.0/讀7000/寫6000/QLC【五年保】~送疾風暴力吹塵器~",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 4,
+      "price_twd": 13999,
+      "bundle_only": false
+    },
+    {
       "name": "美光 Micron Crucial｛P310 4TB｝/Gen4 PCIe 4.0/讀7100/寫6000/3D QLC【五年保】",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
@@ -397,7 +406,7 @@
       "bundle_only": false
     },
     {
-      "name": "｛致態 ZhiTai Ti600 4TB｝/Gen4/PCIe 4.0/讀7000/寫6000/QLC【五年保】~送疾風暴力吹塵器~",
+      "name": "｛致態 ZhiTai Ti600s 4096G｝/Gen4/PCIe 4.0/讀7400/寫6900/QLC~送疾風暴力吹塵器",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
       "form_factor": "2280",
@@ -412,15 +421,6 @@
       "form_factor": "2280",
       "capacity_tb": 4,
       "price_twd": 15800,
-      "bundle_only": false
-    },
-    {
-      "name": "｛致態 ZhiTai Ti600s 4096G｝/Gen4/PCIe 4.0/讀7400/寫6900/QLC~送疾風暴力吹塵器",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 4,
-      "price_twd": 15999,
       "bundle_only": false
     },
     {
