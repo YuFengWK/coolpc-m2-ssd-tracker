@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-21",
-  "coolpc_updated": "2026年12月21日14:46",
+  "date": "2026-12-22",
+  "coolpc_updated": "2026年12月22日16:31",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-21",
-    "coolpc_updated": "2026年12月21日14:46",
-    "m2_2tb_count": 35,
-    "m2_2tb_avg": 11703,
-    "m2_2tb_median": 11199,
+    "date": "2026-12-22",
+    "coolpc_updated": "2026年12月22日16:31",
+    "m2_2tb_count": 38,
+    "m2_2tb_avg": 11813,
+    "m2_2tb_median": 11299,
     "m2_2tb_min": 7799,
-    "m2_2tb_gen4_count": 18,
-    "m2_2tb_gen4_avg": 10425,
+    "m2_2tb_gen4_count": 19,
+    "m2_2tb_gen4_avg": 10445,
     "m2_2tb_gen4_min": 7799,
-    "m2_2tb_gen5_count": 17,
-    "m2_2tb_gen5_avg": 13056,
+    "m2_2tb_gen5_count": 19,
+    "m2_2tb_gen5_avg": 13182,
     "m2_2tb_gen5_min": 9500,
-    "m2_4tb_count": 27,
-    "m2_4tb_avg": 20228,
-    "m2_4tb_median": 20400,
+    "m2_4tb_count": 25,
+    "m2_4tb_avg": 20059,
+    "m2_4tb_median": 19999,
     "m2_4tb_min": 13500,
-    "m2_4tb_gen4_count": 16,
-    "m2_4tb_gen4_avg": 18730,
+    "m2_4tb_gen4_count": 14,
+    "m2_4tb_gen4_avg": 18214,
     "m2_4tb_gen4_min": 13500,
     "m2_4tb_gen5_count": 11,
     "m2_4tb_gen5_avg": 22407,
@@ -42,7 +42,7 @@
       "interface": "Gen4",
       "form_factor": "2280",
       "capacity_tb": 2,
-      "price_twd": 7888,
+      "price_twd": 7800,
       "bundle_only": false
     },
     {
@@ -133,6 +133,15 @@
       "form_factor": "2230",
       "capacity_tb": 2,
       "price_twd": 9999,
+      "bundle_only": false
+    },
+    {
+      "name": "MSI 微星｛M480PRO 2TB｝/Gen4/讀7400/寫7000/3D TLC顆粒/DRAM快取【五年保】",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 10890,
       "bundle_only": false
     },
     {
@@ -334,6 +343,24 @@
       "bundle_only": false
     },
     {
+      "name": "｛金士頓 FURY Renegade G5 2TB｝/讀14700/寫14000/TLC/DRAM快取【五年保】",
+      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
+      "interface": "Gen5",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 13900,
+      "bundle_only": false
+    },
+    {
+      "name": "宏碁｛Acer Predator GM9000 2TB｝/Gen5/讀14000/寫13000/TLC/SMI/TSMC 6nm【五年】",
+      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
+      "interface": "Gen5",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 14599,
+      "bundle_only": false
+    },
+    {
       "name": "鎧俠｛KIOXIA EXCERIA PRO G2 2TB｝GEN5 PCIe 5.0 讀14900/寫13400/QLC【五年保】",
       "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
       "interface": "Gen5",
@@ -466,24 +493,6 @@
       "form_factor": "2280",
       "capacity_tb": 4,
       "price_twd": 20999,
-      "bundle_only": false
-    },
-    {
-      "name": "｛金士頓 KC3000 4TB｝/Gen4 PCIe 4.0/讀7000/寫7000/TLC【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 4,
-      "price_twd": 21000,
-      "bundle_only": false
-    },
-    {
-      "name": "MSI 微星｛M480PRO 4TB｝/Gen4/讀7400/寫7000/3D TLC顆粒/DRAM快取【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 4,
-      "price_twd": 23690,
       "bundle_only": false
     },
     {
