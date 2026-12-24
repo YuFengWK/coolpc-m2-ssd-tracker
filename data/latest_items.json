@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-23",
-  "coolpc_updated": "2026年12月23日15:03",
+  "date": "2026-12-24",
+  "coolpc_updated": "2026年12月24日15:37",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-23",
-    "coolpc_updated": "2026年12月23日15:03",
-    "m2_2tb_count": 38,
-    "m2_2tb_avg": 11813,
-    "m2_2tb_median": 11299,
+    "date": "2026-12-24",
+    "coolpc_updated": "2026年12月24日15:37",
+    "m2_2tb_count": 39,
+    "m2_2tb_avg": 11798,
+    "m2_2tb_median": 11200,
     "m2_2tb_min": 7799,
-    "m2_2tb_gen4_count": 19,
-    "m2_2tb_gen4_avg": 10445,
+    "m2_2tb_gen4_count": 20,
+    "m2_2tb_gen4_avg": 10482,
     "m2_2tb_gen4_min": 7799,
     "m2_2tb_gen5_count": 19,
     "m2_2tb_gen5_avg": 13182,
@@ -169,6 +169,15 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 11199,
+      "bundle_only": false
+    },
+    {
+      "name": "三星 Samsung｛990 EVO Plus 2TB｝/PCIe 4.0 x4/讀7250/寫6300/TLC【五年保】",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 11200,
       "bundle_only": false
     },
     {
