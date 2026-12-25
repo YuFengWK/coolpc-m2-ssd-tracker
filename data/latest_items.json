@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-24",
-  "coolpc_updated": "2026年12月24日15:37",
+  "date": "2026-12-25",
+  "coolpc_updated": "2026年12月25日14:53",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-24",
-    "coolpc_updated": "2026年12月24日15:37",
-    "m2_2tb_count": 39,
-    "m2_2tb_avg": 11798,
-    "m2_2tb_median": 11200,
+    "date": "2026-12-25",
+    "coolpc_updated": "2026年12月25日14:53",
+    "m2_2tb_count": 41,
+    "m2_2tb_avg": 11761,
+    "m2_2tb_median": 11199,
     "m2_2tb_min": 7799,
-    "m2_2tb_gen4_count": 20,
-    "m2_2tb_gen4_avg": 10482,
+    "m2_2tb_gen4_count": 22,
+    "m2_2tb_gen4_avg": 10534,
     "m2_2tb_gen4_min": 7799,
     "m2_2tb_gen5_count": 19,
     "m2_2tb_gen5_avg": 13182,
@@ -154,12 +154,30 @@
       "bundle_only": false
     },
     {
+      "name": "｛金士頓 KC3000 2TB｝/Gen4 PCIe 4.0/讀7000/寫7000/TLC【五年保】",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 11000,
+      "bundle_only": false
+    },
+    {
       "name": "｛KLEVV CRAS C930 2TB｝/Gen4 PCIe 4.0/讀7400/寫6800 DRAM快取鰭狀鋁散熱片【五年】",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 11088,
+      "bundle_only": false
+    },
+    {
+      "name": "宏碁｛Acer Predator GM7 2TB｝/Gen4/讀7200/寫6300/TLC/(單面設計)【五年保】",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 11099,
       "bundle_only": false
     },
     {
