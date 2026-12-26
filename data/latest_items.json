@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-25",
-  "coolpc_updated": "2026年12月25日14:53",
+  "date": "2026-12-26",
+  "coolpc_updated": "2026年12月26日14:37",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-25",
-    "coolpc_updated": "2026年12月25日14:53",
-    "m2_2tb_count": 41,
-    "m2_2tb_avg": 11761,
-    "m2_2tb_median": 11199,
+    "date": "2026-12-26",
+    "coolpc_updated": "2026年12月26日14:37",
+    "m2_2tb_count": 40,
+    "m2_2tb_avg": 11783,
+    "m2_2tb_median": 11200,
     "m2_2tb_min": 7799,
-    "m2_2tb_gen4_count": 22,
-    "m2_2tb_gen4_avg": 10534,
+    "m2_2tb_gen4_count": 21,
+    "m2_2tb_gen4_avg": 10517,
     "m2_2tb_gen4_min": 7799,
     "m2_2tb_gen5_count": 19,
     "m2_2tb_gen5_avg": 13182,
@@ -133,15 +133,6 @@
       "form_factor": "2230",
       "capacity_tb": 2,
       "price_twd": 9999,
-      "bundle_only": false
-    },
-    {
-      "name": "MSI 微星｛M480PRO 2TB｝/Gen4/讀7400/寫7000/3D TLC顆粒/DRAM快取【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 10890,
       "bundle_only": false
     },
     {
