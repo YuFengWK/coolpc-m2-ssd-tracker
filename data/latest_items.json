@@ -1,29 +1,29 @@
 {
-  "date": "2026-12-27",
-  "coolpc_updated": "2026年12月26日19:27",
+  "date": "2026-12-28",
+  "coolpc_updated": "2026年12月28日14:43",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-27",
-    "coolpc_updated": "2026年12月26日19:27",
+    "date": "2026-12-28",
+    "coolpc_updated": "2026年12月28日14:43",
     "m2_2tb_count": 39,
-    "m2_2tb_avg": 11803,
+    "m2_2tb_avg": 11793,
     "m2_2tb_median": 11200,
     "m2_2tb_min": 7799,
     "m2_2tb_gen4_count": 20,
     "m2_2tb_gen4_avg": 10493,
     "m2_2tb_gen4_min": 7799,
     "m2_2tb_gen5_count": 19,
-    "m2_2tb_gen5_avg": 13182,
+    "m2_2tb_gen5_avg": 13161,
     "m2_2tb_gen5_min": 9500,
-    "m2_4tb_count": 25,
-    "m2_4tb_avg": 20059,
-    "m2_4tb_median": 19999,
+    "m2_4tb_count": 24,
+    "m2_4tb_avg": 19853,
+    "m2_4tb_median": 19399,
     "m2_4tb_min": 13500,
     "m2_4tb_gen4_count": 14,
     "m2_4tb_gen4_avg": 18214,
     "m2_4tb_gen4_min": 13500,
-    "m2_4tb_gen5_count": 11,
-    "m2_4tb_gen5_avg": 22407,
+    "m2_4tb_gen5_count": 10,
+    "m2_4tb_gen5_avg": 22148,
     "m2_4tb_gen5_min": 17880
   },
   "items": [
@@ -357,7 +357,7 @@
       "interface": "Gen5",
       "form_factor": "2280",
       "capacity_tb": 2,
-      "price_twd": 13900,
+      "price_twd": 13500,
       "bundle_only": false
     },
     {
@@ -601,15 +601,6 @@
       "form_factor": "2280",
       "capacity_tb": 4,
       "price_twd": 23999,
-      "bundle_only": false
-    },
-    {
-      "name": "｛金士頓 FURY Renegade G5 4TB｝/讀14800/寫14000/TLC/DRAM快取【五年保】",
-      "category": "M.2 PCIe 5.0 (Gen5) SSD固態硬碟",
-      "interface": "Gen5",
-      "form_factor": "2280",
-      "capacity_tb": 4,
-      "price_twd": 25000,
       "bundle_only": false
     },
     {
