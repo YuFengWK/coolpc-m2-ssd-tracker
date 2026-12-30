@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-29",
-  "coolpc_updated": "2026年12月28日19:31",
+  "date": "2026-12-30",
+  "coolpc_updated": "2026年12月30日12:40",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2026-12-29",
-    "coolpc_updated": "2026年12月28日19:31",
+    "date": "2026-12-30",
+    "coolpc_updated": "2026年12月30日12:40",
     "m2_2tb_count": 38,
-    "m2_2tb_avg": 11919,
+    "m2_2tb_avg": 11898,
     "m2_2tb_median": 11544,
-    "m2_2tb_min": 7799,
+    "m2_2tb_min": 7400,
     "m2_2tb_gen4_count": 19,
-    "m2_2tb_gen4_avg": 10677,
-    "m2_2tb_gen4_min": 7799,
+    "m2_2tb_gen4_avg": 10635,
+    "m2_2tb_gen4_min": 7400,
     "m2_2tb_gen5_count": 19,
     "m2_2tb_gen5_avg": 13161,
     "m2_2tb_gen5_min": 9500,
@@ -28,6 +28,15 @@
   },
   "items": [
     {
+      "name": "美光 Micron｛E100 2TB｝/Gen4 PCIe 4.0/讀5000/寫4500/QLC【五年保】",
+      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
+      "interface": "Gen4",
+      "form_factor": "2280",
+      "capacity_tb": 2,
+      "price_twd": 7400,
+      "bundle_only": false
+    },
+    {
       "name": "｛致態 ZhiTai Ti600 2TB｝/Gen4/PCIe 4.0/讀7000/寫6000/QLC【五年保】~送疾風暴力吹塵器~",
       "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
       "interface": "Gen4",
@@ -43,15 +52,6 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 8100,
-      "bundle_only": false
-    },
-    {
-      "name": "美光 Micron｛E100 2TB｝/Gen4 PCIe 4.0/讀5000/寫4500/QLC【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 2,
-      "price_twd": 8190,
       "bundle_only": false
     },
     {
