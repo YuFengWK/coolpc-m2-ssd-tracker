@@ -1,10 +1,10 @@
 {
-  "date": "2027-01-01",
-  "coolpc_updated": "2027年1月1日17:09",
+  "date": "2027-01-02",
+  "coolpc_updated": "2027年1月2日13:53",
   "source_url": "https://www.coolpc.com.tw/m/m-list.php?G=7",
   "summary": {
-    "date": "2027-01-01",
-    "coolpc_updated": "2027年1月1日17:09",
+    "date": "2027-01-02",
+    "coolpc_updated": "2027年1月2日13:53",
     "m2_2tb_count": 36,
     "m2_2tb_avg": 11851,
     "m2_2tb_median": 11299,
@@ -15,12 +15,12 @@
     "m2_2tb_gen5_count": 18,
     "m2_2tb_gen5_avg": 13142,
     "m2_2tb_gen5_min": 9500,
-    "m2_4tb_count": 23,
-    "m2_4tb_avg": 20138,
-    "m2_4tb_median": 19999,
+    "m2_4tb_count": 22,
+    "m2_4tb_avg": 20440,
+    "m2_4tb_median": 20200,
     "m2_4tb_min": 13500,
-    "m2_4tb_gen4_count": 13,
-    "m2_4tb_gen4_avg": 18446,
+    "m2_4tb_gen4_count": 12,
+    "m2_4tb_gen4_avg": 18858,
     "m2_4tb_gen4_min": 13500,
     "m2_4tb_gen5_count": 10,
     "m2_4tb_gen5_avg": 22338,
@@ -367,15 +367,6 @@
       "form_factor": "2280",
       "capacity_tb": 2,
       "price_twd": 19999,
-      "bundle_only": false
-    },
-    {
-      "name": "宏碁｛Acer FA200 4TB｝/Gen4 /讀7100/6100/QLC顆粒【五年保】",
-      "category": "M.2 PCIe 4.0 (Gen4) SSD固態硬碟",
-      "interface": "Gen4",
-      "form_factor": "2280",
-      "capacity_tb": 4,
-      "price_twd": 13500,
       "bundle_only": false
     },
     {
